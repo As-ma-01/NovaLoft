@@ -21,7 +21,7 @@ app.use('/api/auth', require('./routes/authRoutes'));
 
 // Basic Test Route
 app.get('/', (req, res) => {
-    res.send('Providence E-commerce API is active and running smoothly...');
+    res.send('NovaLoft E-commerce API is active and running smoothly...');
 });
 
 const PORT = process.env.PORT || 5000;

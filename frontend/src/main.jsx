@@ -1,10 +1,18 @@
-import { StrictMode } from 'react'
+import React from 'react'
+import ReactDOM from 'react-dom/client';
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+// 1. Import your brand new provider
+import { CartProvider } from './context/CartContext.jsx' 
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    {/* 2. Wrap the whole App component inside the provider */}
+    <CartProvider>
+      <App />
+    </CartProvider>
+  </React.StrictMode>,
+  
 )
