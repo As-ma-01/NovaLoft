@@ -19,6 +19,7 @@ app.use(express.json()); // Allows backend to parse JSON data sent by frontend
 // Add this line inside your backend/server.js to mount your authentication pipeline
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/products', require('./routes/productRoutes'));
+app.use('/api/orders', require('./routes/orderRoutes'));
 
 // Basic Test Route
 app.get('/', (req, res) => {
