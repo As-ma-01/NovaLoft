@@ -26,9 +26,11 @@ const Login = () => {
                 <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Login to Nova Loft</h2> 
                 <form onSubmit={handleLogin}>
                     <input type="email" placeholder="Email" 
+                        value={formData.email}
                         onChange={(e) => setFormData({...formData, email: e.target.value})} required 
                         style={{display:'block', width:'100%', marginBottom:'10px', padding:'8px', boxSizing: 'border-box'}} />
                     <input type="password" placeholder="Password" 
+                        value={formData.password}
                         onChange={(e) => setFormData({...formData, password: e.target.value})} required 
                         style={{display:'block', width:'100%', marginBottom:'10px', padding:'8px', boxSizing: 'border-box'}} />
                     <button type="submit" style={{width: '100%', padding:'10px', background: '#000', color:'#fff'}}>Login</button> 

@@ -2,10 +2,14 @@ const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
+const escapeRegExp = (string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // 1. REGISTER USER 
 const registerUser = async (req, res) => {
     try {
-        const { username, email, password } = req.body;
+        const username = req.body.username?.trim();
+        const email = req.body.email?.trim().toLowerCase();
+        const password = req.body.password;
         // Check if user already exists 
         const userExists = await User.findOne({ email });
         if (userExists) return res.status(400).json({ message: "User already exists" });
@@ -28,8 +32,17 @@ const registerUser = async (req, res) => {
 // 2. LOGIN USER 
 const loginUser = async (req, res) => {
     try {
-        const { email, password } = req.body;
-        const user = await User.findOne({ email });
+        const identifier = req.body.email?.trim();
+        const password = req.body.password;
+        if (!identifier || !password) return res.status(400).json({ message: "Email and password are required" });
+        const safeIdentifier = identifier.toLowerCase();
+        const emailRegex = new RegExp(`^${escapeRegExp(safeIdentifier)}$`, 'i');
+        const user = await User.findOne({
+            $or: [
+                { email: emailRegex },
+                { username: identifier }
+            ]
+        });
         if (!user) return res.status(400).json({ message: "Invalid credentials" });
         // Validate password [cite: 13] 
         const isMatch = await bcrypt.compare(password, user.password);
