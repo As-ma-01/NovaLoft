@@ -3,6 +3,10 @@ const Order = require('../models/Order');
 // 1. CREATE NEW SECURE ORDER ENTRY 
 const addOrderItems = async (req, res) => { 
     try { 
+        if (!req.user || !req.user.id) { 
+            return res.status(401).json({ message: "Authentication required to place an order" }); 
+        } 
+ 
         const { orderItems, shippingAddress, totalPrice, paymentId } = req.body; 
  
         if (!orderItems || orderItems.length === 0) { 
