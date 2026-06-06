@@ -41,7 +41,7 @@ function App() {
       }}>
         <h1 style={{ margin: 0, fontSize: '1.4rem' }}>
           <Link to="/" style={{ color: '#000', textDecoration: 'none', fontWeight: 'bold' }}>
-            Providence Clothing
+            Nova Loft
           </Link>
         </h1>
         
@@ -93,7 +93,7 @@ function App() {
         fontSize: '0.9rem', 
         color: '#666' 
       }}>
-        &copy; 2026 Providence Kozhikode E-commerce Blueprint Project Assignment Phase. All Rights Reserved.
+        &copy; 2026 Nova Loft Kerala E-commerce Blueprint Project Assignment Phase. All Rights Reserved.
       </footer>
     </Router>
   );

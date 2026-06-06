@@ -5,13 +5,13 @@ export const CartContext = createContext();
 export const CartProvider = ({ children }) => { 
     // Load initial cart array value from browser storage if it exists 
     const [cartItems, setCartItems] = useState(() => { 
-        const savedCart = localStorage.getItem('providence_cart'); 
+        const savedCart = localStorage.getItem('novaloft_cart'); 
         return savedCart ? JSON.parse(savedCart) : []; 
     }); 
  
     // Automatically synchronize localStorage whenever the cart changes 
     useEffect(() => { 
-        localStorage.setItem('providence_cart', JSON.stringify(cartItems)); 
+        localStorage.setItem('novaloft_cart', JSON.stringify(cartItems)); 
     }, [cartItems]); 
      // 1. ADD ITEM TO CART 
     const addToCart = (product) => { 

@@ -27,7 +27,7 @@ const Cart = () => {
                              
                             <div style={{ flex: '1', marginLeft: '20px' }}> 
                                 <h4 style={{ margin: '0 0 5px 0' }}>{item.title}</h4> 
-                                <p style={{ margin: 0, color: '#555', fontWeight: 'bold' }}>${item.price} each</p> 
+                                <p style={{ margin: 0, color: '#555', fontWeight: 'bold' }}>₹{item.price} each</p> 
                             </div> 
  
                             {/* Quantity manipulation selector mechanisms */} 
@@ -38,7 +38,7 @@ const Cart = () => {
                             </div> 
  
                             <div style={{ width: '100px', textAlign: 'right', fontWeight: 'bold' }}> 
-                                ${(item.price * item.quantity).toFixed(2)} 
+                                ₹{(item.price * item.quantity).toFixed(2)} 
                             </div> 
  
                             <button  
@@ -53,7 +53,7 @@ const Cart = () => {
                     {/* Order Calculation State Summary Section */} 
                     <div style={{ marginTop: '30px', textAlign: 'right', padding: '20px', background: '#f9f9f9', borderRadius: '4px' }}> 
                         <h3>Total Summary Amount</h3> 
-                        <p style={{ fontSize: '1.6rem', fontWeight: 'bold', margin: '10px 0 20px 0' }}>${getCartTotal()}</p> 
+                        <p style={{ fontSize: '1.6rem', fontWeight: 'bold', margin: '10px 0 20px 0' }}>₹{getCartTotal()}</p> 
                          
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}> 
                             <Link to="/products" style={{ color: '#000', textDecoration: 'underline' }}>&larr; Continue Shopping</Link> 

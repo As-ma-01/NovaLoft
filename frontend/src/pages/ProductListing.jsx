@@ -84,7 +84,7 @@ const ProductListing = () => {
                             /> 
                             <h3 style={{ fontSize: '1.1rem', margin: '10px 0' }}>{product.title}</h3> 
                             <p style={{ color: '#777', fontSize: '0.9rem', height: '40px', overflow: 'hidden' }}>{product.description}</p> 
-                            <p style={{ fontWeight: 'bold', fontSize: '1.2rem', margin: '10px 0' }}>${product.price}</p> 
+                            <p style={{ fontWeight: 'bold', fontSize: '1.2rem', margin: '10px 0' }}>₹{product.price}</p> 
                              
                             <button  
                                 onClick={() => { 

@@ -75,7 +75,7 @@ const AdminDashboard = () => {
                         <label style={{ display: 'block', margin: '10px 0 5px' }}>Description</label> 
                         <textarea value={newProduct.description} required onChange={(e) => setNewProduct({...newProduct, description: e.target.value})} style={{ width: '100%', padding: '8px', boxSizing: 'border-box', height: '60px' }} /> 
                          
-                        <label style={{ display: 'block', margin: '10px 0 5px' }}>Price ($)</label> 
+                        <label style={{ display: 'block', margin: '10px 0 5px' }}>Price (₹)</label> 
                         <input type="number" value={newProduct.price} required onChange={(e) => setNewProduct({...newProduct, price: e.target.value})} style={{ width: '100%', padding: '8px', boxSizing: 'borderbox' }} /> 
                          
                         <label style={{ display: 'block', margin: '10px 0 5px' }}>Image URL Location String</label> 
@@ -112,7 +112,7 @@ const AdminDashboard = () => {
                                     <tr key={product._id} style={{ borderBottom: '1px solid #ddd' }}> 
                                         <td style={{ padding: '10px', border: '1px solid #ddd' }}>{product.title}</td> 
                                         <td style={{ padding: '10px', border: '1px solid #ddd' }}>{product.category}</td> 
-                                        <td style={{ padding: '10px', border: '1px solid #ddd' }}>${product.price}</td> 
+                                        <td style={{ padding: '10px', border: '1px solid #ddd' }}>₹{product.price}</td> 
                                         <td style={{ padding: '10px', border: '1px solid #ddd' }}> 
                                             <button onClick={() => handleDeleteProduct(product._id)} style={{ padding: '5px 10px', background: 
 'none', border: '1px solid red', color: 'red', cursor: 'pointer', 

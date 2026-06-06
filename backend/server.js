@@ -23,7 +23,7 @@ app.use('/api/orders', require('./routes/orderRoutes'));
 
 // Basic Test Route
 app.get('/', (req, res) => {
-    res.send('Providence E-commerce API is active and running smoothly...');
+    res.send('Nova Loft E-commerce API is active and running smoothly...');
 });
 
 const PORT = process.env.PORT || 5000;

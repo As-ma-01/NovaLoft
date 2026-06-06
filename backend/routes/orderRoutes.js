@@ -1,4 +1,3 @@
-JavaScript 
 const express = require('express'); 
 const { addOrderItems } = require('../controllers/orderController'); 
 const { protect } = require('../middleware/authMiddleware'); 

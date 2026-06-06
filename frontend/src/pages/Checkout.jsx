@@ -63,7 +63,7 @@ const Checkout = () => {
     return ( 
         <div style={{ maxWidth: '600px', margin: '40px auto', padding: '20px', fontFamily: 'Arial, sans-serif' }}> 
             <h2>Secure Checkout Pipeline</h2> 
-            <p style={{ color: '#666' }}>Amount Due: <strong style={{ color: '#000', fontSize: '1.2rem' }}>${getCartTotal()}</strong></p> 
+            <p style={{ color: '#666' }}>Amount Due: <strong style={{ color: '#000', fontSize: '1.2rem' }}>₹{getCartTotal()}</strong></p> 
              
             <form onSubmit={handlePaymentSubmit} style={{ marginTop: '20px' 
 }}> 
@@ -84,7 +84,7 @@ const Checkout = () => {
                     disabled={cartItems.length === 0 || isProcessing} 
                     style={{ width: '100%', padding: '12px', background: '#000', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }} 
                 > 
-                    {isProcessing ? "Authorizing Funds..." : `Authorize Payment of $${getCartTotal()}`} 
+                    {isProcessing ? "Authorizing Funds..." : `Authorize Payment of ₹${getCartTotal()}`} 
                 </button> 
             </form> 
         </div> 
