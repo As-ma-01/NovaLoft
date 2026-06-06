@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
-    const [formData, setFormData] = useState({ email: '', password: '' }); 
+    const [formData, setFormData] = useState({ username: '', password: '' }); 
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
@@ -25,8 +25,8 @@ const Login = () => {
                 <button onClick={() => navigate('/')} style={{marginBottom: '20px', padding: '8px 16px', background: '#1e3a8a', color: '#fff', border: 'none', borderRadius: '3px', cursor: 'pointer', fontSize: '13px'}}>← Back</button>
                 <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Login to Nova Loft</h2> 
                 <form onSubmit={handleLogin}>
-                    <input type="email" placeholder="Email" 
-                        onChange={(e) => setFormData({...formData, email: e.target.value})} required 
+                    <input type="text" placeholder="Username" 
+                        onChange={(e) => setFormData({...formData, username: e.target.value})} required 
                         style={{display:'block', width:'100%', marginBottom:'10px', padding:'8px', boxSizing: 'border-box'}} />
                     <input type="password" placeholder="Password" 
                         onChange={(e) => setFormData({...formData, password: e.target.value})} required 
