@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import Profile from './pages/Profile'
 import ProtectedRoute from './components/ProtectedRoute'
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
+import Cart from './pages/Cart';
 
 function App() {
   const navBtnStyle = {
@@ -30,6 +31,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/cart" element={<Cart />} />
         <Route
           path="/profile"
           element={
