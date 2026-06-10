@@ -56,16 +56,23 @@ const ProductListing = () => {
                     style={{ padding: '10px', width: '300px', border: '1px solid #ccc', borderRadius: '4px' }} 
                 /> 
                  
-                <select  
-                    value={category}  
-                    onChange={(e) => setCategory(e.target.value)} 
-                    style={{ padding: '10px', width: '150px', border: '1px solid #ccc', borderRadius: '4px' }} 
-                > 
-                    <option value="All">All Categories</option> 
-                    <option value="Men">Men</option> 
-                    <option value="Women">Women</option> 
-                    <option value="Accessories">Accessories</option> 
-                </select> 
+                <select value={category} onChange={(e) => { 
+                    setCategory(e.target.value); setSubCategory('All'); }} style={{ padding: '10px', width: '150px', border: '1px solid #ccc', borderRadius: '4px' }}>   
+                        <option value="All">All Categories</option>   
+                        <option value="Men">Men</option>   
+                        <option value="Women">Women</option>   
+                        <option value="Kids">Kids Collection</option>   
+                        <option value="Accessories">Accessories</option> 
+                        </select>  
+                        {category === 'Accessories' && (   
+                            <select value={subCategory} onChange={(e) => 
+                            setSubCategory(e.target.value)} style={{ padding: '10px', width: '150px', border: '1px solid #ccc', borderRadius: '4px', marginLeft: '10px' }}>     
+                                <option value="All">All Accessories Types</option>     
+                                <option value="Bags">Bags & Backpacks</option>     
+                                <option value="Belts">Premium Leather Belts</option>     
+                                <option value="Watches">Luxury Timepieces</option>   
+                                </select> 
+                            )} 
             </div> 
  
             {/* Products Grid display */} 
@@ -82,10 +89,17 @@ const ProductListing = () => {
                                 alt={product.title}  
                                 style={{ width: '100%', height: '220px', objectFit: 'cover', marginBottom: '10px' }} 
                             /> 
+                            
                             <h3 style={{ fontSize: '1.1rem', margin: '10px 0' }}>{product.title}</h3> 
                             <p style={{ color: '#777', fontSize: '0.9rem', height: '40px', overflow: 'hidden' }}>{product.description}</p> 
                             <p style={{ fontWeight: 'bold', fontSize: '1.2rem', margin: '10px 0' }}>₹{product.price}</p> 
                              
+                             <div style={{ margin: '10px 0', display: 'flex', gap: '5px', justifyContent: 'center' }}>   
+                                {product.sizes && product.sizes.map(sz => (     
+                                    <span key={sz} style={{ padding: '3px 8px', border: '1px solid #aaa', fontSize: '0.8rem', borderRadius: '3px', background: '#f5f5f5' }}>{sz}</span>  
+                                     ))} 
+                            </div> 
+                            
                             <button  
                                 onClick={() => { 
                                     // Trigger global cart state action from Arunima's logic 
