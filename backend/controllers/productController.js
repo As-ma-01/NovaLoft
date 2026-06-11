@@ -1,28 +1,25 @@
 const Product = require('../models/Product'); 
  
 // 1. GET ALL PRODUCTS (With Search and Filtering Features) 
-const getProducts = async (req, res) => { 
-    try { 
-        const { search, category } = req.query; 
-        let queryObject = {}; 
- 
-        // If a category filter is selected, add it to the search criteria 
-        if (category && category !== 'All') { 
-            queryObject.category = category; 
-        } 
- 
-        // If a search keyword is typed, look it up in the title or description (case-insensitive) 
-        if (search) { 
-            queryObject.$or = [ 
-                { title: { $regex: search, $options: 'i' } }, 
-                { description: { $regex: search, $options: 'i' } } 
-            ]; 
-        } 
- 
-        const products = await Product.find(queryObject); 
-        res.status(200).json(products); 
-    } catch (error) { 
-        res.status(500).json({ message: "Server Error: Fetching products failed", error: error.message }); 
+const getProducts = async (req, res) => {   
+    try {     
+        const { search, category, subCategory } = req.query;     
+        let queryObject = {};      
+        if (category && category !== 'All') {       
+            queryObject.category = category;     
+        }     
+        if (subCategory && subCategory !== 'All') {       
+            queryObject.subCategory = subCategory;     
+        }     if (search) {       
+            queryObject.$or = [         
+                { title: { $regex: search, $options: 'i' } },         
+                { description: { $regex: search, $options: 'i' } }       
+            ];     
+        }      
+        const products = await Product.find(queryObject);     
+        res.status(200).json(products);   
+    } catch (error) {     
+        res.status(500).json({ message: "Server Error", error: error.message });   
     } 
 }; 
  
