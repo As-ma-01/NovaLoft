@@ -3,6 +3,26 @@ const router = express.Router();
 const { getProducts, getProductById } = require('../controllers/productController'); 
 const { protect, admin } = require('../middleware/authMiddleware'); 
 const Product = require('../models/Product'); 
+const { protect } = require('../middleware/authMiddleware');  
+
+router.post('/:id/reviews', protect, async (req, res) => {   
+    try {     
+        const { rating, comment } = req.body;     
+        const product = await Product.findById(req.params.id);      
+        if (!product) return res.status(404).json({ message: "Product record not found" });      
+        const newReview = {       
+            username: req.user.username,       
+            rating: Number(rating),       
+            comment,       
+            createdAt: new Date()     
+        };      
+        product.reviews.push(newReview);     
+        await product.save();      
+        res.status(201).json({ message: "Review logged successfully!", reviews: product.reviews });   
+    } catch (error) {     
+        res.status(500).json({ message: "Review injection failure", error: error.message });   
+    } 
+}); 
 
 // Public Catalog Routes
 router.get('/', getProducts); 
