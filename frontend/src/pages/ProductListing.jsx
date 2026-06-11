@@ -99,6 +99,18 @@ const ProductListing = () => {
                                     <span key={sz} style={{ padding: '3px 8px', border: '1px solid #aaa', fontSize: '0.8rem', borderRadius: '3px', background: '#f5f5f5' }}>{sz}</span>  
                                      ))} 
                             </div> 
+                            <div style={{ margin: '10px 0' }}> 
+                                {product.offerPrice ? ( 
+                                    <> 
+                                    <span style={{ textDecoration: 'line-through', color: '#999', marginRight: '10px' }}>₹{product.price}</span> 
+                                    <span style={{ fontWeight: 'bold', color: 'red', fontSize: '1.3rem' }}>₹{product.offerPrice}</span> 
+                                    <div style={{ fontSize: '0.8rem', color: 'green', fontWeight: 'bold' }}> 
+                                        ({Math.round(((product.price - product.offerPrice) / product.price) * 100)}% OFF) 
+                                    </div> 
+                                    </> 
+                                    ) : ( 
+                                    <span style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>₹{product.price}</span> )} 
+                            </div> 
                             
                             <button  
                                 onClick={() => { 
