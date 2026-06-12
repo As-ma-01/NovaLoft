@@ -24,9 +24,17 @@ router.post('/:id/reviews', protect, async (req, res) => {
     } 
 }); 
 
+// Explicitly handle root routing with query parsing first
+router.route('/')
+    .get(getProducts);
+
+// Wildcard parameter route for single items must remain at the very bottom
+router.route('/:id')
+    .get(getProductById);
+
 // Public Catalog Routes
-router.get('/', getProducts); 
-router.get('/:id', getProductById); 
+router.get('/', getProducts);
+router.get('/:id', getProductById);
  
 // Admin Protected CRUD Endpoints  
 router.post('/', protect, admin, async (req, res) => { 
