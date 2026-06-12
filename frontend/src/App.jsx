@@ -82,9 +82,9 @@ function App() {
         <div>             
           <h4 style={{ color: '#000', marginBottom: '15px', fontSize: '1.1rem' }}>Our Pillars</h4>             
           <ul style={{ listStyle: 'none', padding: 0, lineHeight: '2' }}>               
-            <li>• Secure cloud credential isolation algorithms.</li>               
-            <li>• Sustainable material pipeline tracing modules.</li>               
-            <li>• Unified parallel Git development infrastructure.</li>             
+            <li>• Secure cloud credential isolation algorithms.</li> <br/>              
+            <li>• Sustainable material pipeline tracing modules.</li> <br/>              
+            <li>• Unified parallel Git development infrastructure.</li><br/>             
           </ul>           
         </div>           
         <div>             

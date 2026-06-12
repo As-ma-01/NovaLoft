@@ -9,6 +9,7 @@ const Register = () => {
 
     const handleSubmit = async (e) => { 
         e.preventDefault(); 
+      setMessage('');
         try { 
             const res = await axios.post('http://localhost:5000/api/auth/register', formData); 
             setMessage(res.data.message); 

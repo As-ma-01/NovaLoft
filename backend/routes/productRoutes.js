@@ -31,8 +31,18 @@ router.get('/:id', getProductById);
 // Admin Protected CRUD Endpoints  
 router.post('/', protect, admin, async (req, res) => { 
     try { 
-        const { title, description, price, imageUrls, category, stock } = req.body; 
-        const newProduct = new Product({ title, description, price, imageUrls, category, stock }); 
+        const { title, description, price, imageUrls, category, subCategory, stock, offerPrice, sizes } = req.body; 
+        const newProduct = new Product({ 
+            title, 
+            description, 
+            price, 
+            imageUrls, 
+            category, 
+            subCategory: inferAccessorySubCategory({ title, description, category, subCategory }), 
+            stock, 
+            offerPrice, 
+            sizes 
+        }); 
         const savedProduct = await newProduct.save(); 
         res.status(201).json(savedProduct); 
     } catch (error) { 

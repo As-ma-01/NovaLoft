@@ -14,12 +14,16 @@ const Checkout = () => {
  
         try { 
             // Reformat the line item objects array format to comply with backend schemas 
-            const formattedItems = cartItems.map(item => ({ 
+            // frontend/src/pages/Checkout.jsx custom code block update 
+            const formattedItems = cartItems.map(item => { // Use lower price if an offer price exists on the product metadata matrix 
+                const finalCalculatedPrice = item.offerPrice && item.offerPrice < item.price ? item.offerPrice : item.price; 
+            return { 
                 title: item.title, 
                 quantity: item.quantity, 
-                price: item.price, 
+                price: finalCalculatedPrice, 
                 product: item._id 
-            })); 
+            }; 
+        }); 
  
             const checkoutPayload = { 
                 orderItems: formattedItems, 

@@ -1,10 +1,20 @@
 const Product = require('../models/Product'); 
+
+const FOOTWEAR_KEYWORDS = ['shoe', 'shoes', 'sneaker', 'sneakers', 'sandal', 'sandals', 'loafer', 'loafers', 'boot', 'boots', 'trainer', 'trainers', 'oxford'];
+
+const buildFootwearMatch = () => ({
+    $or: [
+        { subCategory: 'Footwear' },
+        { title: { $regex: FOOTWEAR_KEYWORDS.join('|'), $options: 'i' } },
+        { description: { $regex: FOOTWEAR_KEYWORDS.join('|'), $options: 'i' } }
+    ]
+});
  
 // 1. GET ALL PRODUCTS (With Search and Filtering Features) 
 const getProducts = async (req, res) => {   
     try {     
         const { search, category, subCategory } = req.query;     
-        let queryObject = {};      
+        const queryObject = {};      
         if (category && category !== 'All') {       
             queryObject.category = { $regex: `^${category}$`, $options: 'i' };     
         }     

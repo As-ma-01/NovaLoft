@@ -38,6 +38,7 @@ const AdminDashboard = () => {
                 ...newProduct, 
                 price: Number(newProduct.price), 
                 stock: Number(newProduct.stock), 
+                subCategory: newProduct.category === 'Accessories' ? newProduct.subCategory : 'General',
                 imageUrls: [newProduct.imageUrls || 'https://via.placeholder.com/200'] // Wrap string configuration array fields 
             }; 
  
@@ -95,6 +96,22 @@ const AdminDashboard = () => {
                             <option value="Kids">Kids</option> 
                             <option value="Accessories">Accessories</option> 
                         </select> 
+
+                        {newProduct.category === 'Accessories' && (
+                            <>
+                                <label style={{ display: 'block', margin: '10px 0 5px' }}>Accessories Subcategory</label>
+                                <select
+                                    value={newProduct.subCategory || 'All'}
+                                    onChange={(e) => setNewProduct({ ...newProduct, subCategory: e.target.value })}
+                                    style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}
+                                >
+                                    <option value="Bags">Bags & Backpacks</option>
+                                    <option value="Belts">Premium Leather Belts</option>
+                                    <option value="Footwear">Footwear</option>
+                                    <option value="Watches">Luxury Timepieces</option>
+                                </select>
+                            </>
+                        )}
  
                         {newProduct.category === 'Accessories' && ( 
                             <> 
