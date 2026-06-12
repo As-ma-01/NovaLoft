@@ -6,10 +6,10 @@ const getProducts = async (req, res) => {
         const { search, category, subCategory } = req.query;     
         let queryObject = {};      
         if (category && category !== 'All') {       
-            queryObject.category = category;     
+            queryObject.category = { $regex: `^${category}$`, $options: 'i' };     
         }     
         if (subCategory && subCategory !== 'All') {       
-            queryObject.subCategory = subCategory;     
+            queryObject.subCategory = { $regex: `^${subCategory}$`, $options: 'i' };     
         }     if (search) {       
             queryObject.$or = [         
                 { title: { $regex: search, $options: 'i' } },         

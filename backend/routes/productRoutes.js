@@ -3,7 +3,7 @@ const router = express.Router();
 const { getProducts, getProductById } = require('../controllers/productController'); 
 const { protect, admin } = require('../middleware/authMiddleware'); 
 const Product = require('../models/Product'); 
-const { protect } = require('../middleware/authMiddleware');  
+  
 
 router.post('/:id/reviews', protect, async (req, res) => {   
     try {     

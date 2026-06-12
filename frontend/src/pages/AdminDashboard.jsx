@@ -3,7 +3,14 @@ import axios from 'axios';
  
 const AdminDashboard = () => { 
     const [products, setProducts] = useState([]); 
-    const [newProduct, setNewProduct] = useState({ title: '', description: '', price: '', imageUrls: '', category: 'Men', stock: 10 }); 
+    const [newProduct, setNewProduct] = useState({ 
+        title: '', 
+        description: '', 
+        price: '', 
+        imageUrls: '', 
+        category: 'Men', 
+        subCategory: 'General', 
+        stock: 10 }); 
     const [loading, setLoading] = useState(true); 
  
     // Fetch master item inventory metrics list array node block 
@@ -38,7 +45,7 @@ const AdminDashboard = () => {
             await axios.post('http://localhost:5000/api/products', payload, config); 
              
             alert("Product inventory line created securely!"); 
-            setNewProduct({ title: '', description: '', price: '', imageUrls: '', category: 'Men', stock: 10 }); 
+            setNewProduct({ title: '', description: '', price: '', imageUrls: '', category: 'Men', subCategory: 'All', stock: 10 }); 
             fetchInventory(); // Reload visual data tables listing elements 
         } catch (err) { 
             alert(err.response?.data?.message || "Failed administrative collection injection parameters."); 
@@ -82,11 +89,30 @@ const AdminDashboard = () => {
                         <input type="text" value={newProduct.imageUrls} onChange={(e) => setNewProduct({...newProduct, imageUrls: e.target.value})} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} placeholder="https://example.com/image.jpg" /> 
                          
                         <label style={{ display: 'block', margin: '10px 0 5px' }}>Catalog Category Group</label> 
-                        <select value={newProduct.category} onChange={(e) => setNewProduct({...newProduct, category: e.target.value})} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}> 
+                        <select value={newProduct.category} onChange={(e) => setNewProduct({...newProduct, category: e.target.value, subCategory: 'All'})} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}> 
                             <option value="Men">Men</option> 
                             <option value="Women">Women</option> 
+                            <option value="Kids">Kids</option> 
                             <option value="Accessories">Accessories</option> 
                         </select> 
+ 
+                        {newProduct.category === 'Accessories' && ( 
+                            <> 
+                                <label style={{ display: 'block', margin: '10px 0 5px' }}>Accessory Subtype</label>
+                                <select 
+                                    value={newProduct.subCategory} 
+                                    onChange={(e) => setNewProduct({...newProduct, subCategory: e.target.value})} 
+                                    style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}
+                                >
+                                    <option value="General">General</option> 
+                                    <option value="Bags">Bags & Backpacks</option> 
+                                    <option value="Belts">Premium Leather Belts</option> 
+                                    <option value="Watches">Luxury Timepieces</option> 
+                                    <option value="Footwear">Footwear</option> 
+                                    <option value="Jewellery">Jewellery</option> 
+                                </select> 
+                            </> 
+                        )} 
  
                         <button type="submit" style={{ width: '100%', marginTop: '20px', padding: '12px', background: 'red', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}> 
                             Commit to Master Catalog 
@@ -103,6 +129,7 @@ const AdminDashboard = () => {
                                 <tr style={{ background: '#eee', textAlign: 'left' }}> 
                                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>Item Name</th> 
                                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>Category</th> 
+                                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>Subtype</th> 
                                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>Price</th> 
                                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>Control Options</th> 
                                 </tr> 
@@ -112,6 +139,7 @@ const AdminDashboard = () => {
                                     <tr key={product._id} style={{ borderBottom: '1px solid #ddd' }}> 
                                         <td style={{ padding: '10px', border: '1px solid #ddd' }}>{product.title}</td> 
                                         <td style={{ padding: '10px', border: '1px solid #ddd' }}>{product.category}</td> 
+                                        <td style={{ padding: '10px', border: '1px solid #ddd' }}>{product.subCategory || '-'}</td> 
                                         <td style={{ padding: '10px', border: '1px solid #ddd' }}>₹{product.price}</td> 
                                         <td style={{ padding: '10px', border: '1px solid #ddd' }}> 
                                             <button onClick={() => handleDeleteProduct(product._id)} style={{ padding: '5px 10px', background: 

@@ -1,11 +1,12 @@
 import React from 'react'; 
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-routerdom'; 
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'; 
 import { Home as HomeIcon, ShoppingBag, ShoppingCart, Heart, User, ShieldCheck, LogOut } from 'lucide-react'; 
 import './App.css';  
 
 // Page Imports 
 import Home from './pages/Home'; 
 import ProductListing from './pages/ProductListing'; 
+import ProductDetail from './pages/ProductDetail'; 
 import Cart from './pages/Cart'; 
 import Checkout from './pages/Checkout'; 
 import Login from './pages/Login'; 
@@ -62,6 +63,7 @@ function App() {
         <Routes>           
           <Route path="/" element={<Home />} />           
           <Route path="/products" element={<ProductListing />} />           
+          <Route path="/products/:id" element={<ProductDetail />} />           
           <Route path="/cart" element={<Cart />} />           
           <Route path="/login" element={<Login />} />           
           <Route path="/register" element={<Register />} />           

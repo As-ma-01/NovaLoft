@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 const Login = () => {
     const [formData, setFormData] = useState({ email: '', password: '' }); 
     const [error, setError] = useState('');
+    const [success, setSuccess] = useState(false);
     const navigate = useNavigate();
 
     const handleLogin = async (e) => { 
@@ -13,8 +14,8 @@ const Login = () => {
             const res = await axios.post('http://localhost:5000/api/auth/login', formData);
             localStorage.setItem('token', res.data.token); 
             localStorage.setItem('user', JSON.stringify(res.data.user));
-            alert("Login Successful!"); 
-            navigate('/');
+            setSuccess(true);
+            setTimeout(() => navigate('/'), 1500);
         } catch (err) { 
             setError(err.response?.data?.message || "Invalid Credentials"); 
         } 
@@ -35,6 +36,7 @@ const Login = () => {
                         style={{display:'block', width:'100%', marginBottom:'10px', padding:'8px', boxSizing: 'border-box'}} />
                     <button type="submit" style={{width: '100%', padding:'10px', background: '#000', color:'#fff'}}>Login</button> 
                 </form> 
+                {success && <p style={{marginTop: '10px', color:'green', textAlign: 'center', fontWeight: 'bold'}}>Login Successful! Redirecting...</p>} 
                 {error && <p style={{marginTop: '10px', color:'red', textAlign: 'center'}}>{error}</p>} 
             </div>
         </div> 
@@ -42,6 +44,7 @@ const Login = () => {
 }; 
  
 export default Login;
+
 
 
             
