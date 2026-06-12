@@ -9,6 +9,7 @@ const Login = () => {
 
     const handleLogin = async (e) => { 
         e.preventDefault();
+        setError('');
         try { 
             const res = await axios.post('http://localhost:5000/api/auth/login', formData);
             localStorage.setItem('token', res.data.token); 
@@ -16,7 +17,7 @@ const Login = () => {
             alert("Login Successful!"); 
             navigate('/');
         } catch (err) { 
-            setError(err.response?.data?.message || "Invalid Credentials"); 
+            setError(err.response?.data?.message || "Unable to reach the server. Please try again."); 
         } 
     };
     return ( 

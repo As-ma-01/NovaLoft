@@ -3,7 +3,25 @@ const router = express.Router();
 const { getProducts, getProductById } = require('../controllers/productController'); 
 const { protect, admin } = require('../middleware/authMiddleware'); 
 const Product = require('../models/Product'); 
-const { protect } = require('../middleware/authMiddleware');  
+
+const FOOTWEAR_KEYWORDS = ['shoe', 'shoes', 'sneaker', 'sneakers', 'sandal', 'sandals', 'loafer', 'loafers', 'boot', 'boots', 'trainer', 'trainers', 'oxford'];
+
+const inferAccessorySubCategory = ({ title = '', description = '', category, subCategory }) => {
+    if (category !== 'Accessories') {
+        return 'General';
+    }
+
+    if (subCategory && subCategory !== 'General') {
+        return subCategory;
+    }
+
+    const text = `${title} ${description}`.toLowerCase();
+    if (FOOTWEAR_KEYWORDS.some((keyword) => text.includes(keyword))) {
+        return 'Footwear';
+    }
+
+    return 'General';
+};
 
 router.post('/:id/reviews', protect, async (req, res) => {   
     try {     
@@ -31,8 +49,18 @@ router.get('/:id', getProductById);
 // Admin Protected CRUD Endpoints  
 router.post('/', protect, admin, async (req, res) => { 
     try { 
-        const { title, description, price, imageUrls, category, stock } = req.body; 
-        const newProduct = new Product({ title, description, price, imageUrls, category, stock }); 
+        const { title, description, price, imageUrls, category, subCategory, stock, offerPrice, sizes } = req.body; 
+        const newProduct = new Product({ 
+            title, 
+            description, 
+            price, 
+            imageUrls, 
+            category, 
+            subCategory: inferAccessorySubCategory({ title, description, category, subCategory }), 
+            stock, 
+            offerPrice, 
+            sizes 
+        }); 
         const savedProduct = await newProduct.save(); 
         res.status(201).json(savedProduct); 
     } catch (error) { 

@@ -1,11 +1,12 @@
 import React from 'react'; 
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-routerdom'; 
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'; 
 import { Home as HomeIcon, ShoppingBag, ShoppingCart, Heart, User, ShieldCheck, LogOut } from 'lucide-react'; 
 import './App.css';  
 
 // Page Imports 
 import Home from './pages/Home'; 
 import ProductListing from './pages/ProductListing'; 
+import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart'; 
 import Checkout from './pages/Checkout'; 
 import Login from './pages/Login'; 
@@ -62,6 +63,7 @@ function App() {
         <Routes>           
           <Route path="/" element={<Home />} />           
           <Route path="/products" element={<ProductListing />} />           
+          <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/cart" element={<Cart />} />           
           <Route path="/login" element={<Login />} />           
           <Route path="/register" element={<Register />} />           
@@ -80,9 +82,9 @@ function App() {
         <div>             
           <h4 style={{ color: '#000', marginBottom: '15px', fontSize: '1.1rem' }}>Our Pillars</h4>             
           <ul style={{ listStyle: 'none', padding: 0, lineHeight: '2' }}>               
-            <li>• Secure cloud credential isolation algorithms.</li>               
-            <li>• Sustainable material pipeline tracing modules.</li>               
-            <li>• Unified parallel Git development infrastructure.</li>             
+            <li>• Secure cloud credential isolation algorithms.</li> <br/>              
+            <li>• Sustainable material pipeline tracing modules.</li> <br/>              
+            <li>• Unified parallel Git development infrastructure.</li><br/>             
           </ul>           
         </div>           
         <div>             

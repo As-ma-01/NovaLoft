@@ -3,7 +3,7 @@ import axios from 'axios';
  
 const AdminDashboard = () => { 
     const [products, setProducts] = useState([]); 
-    const [newProduct, setNewProduct] = useState({ title: '', description: '', price: '', imageUrls: '', category: 'Men', stock: 10 }); 
+    const [newProduct, setNewProduct] = useState({ title: '', description: '', price: '', imageUrls: '', category: 'Men', subCategory: 'General', stock: 10 }); 
     const [loading, setLoading] = useState(true); 
  
     // Fetch master item inventory metrics list array node block 
@@ -31,6 +31,7 @@ const AdminDashboard = () => {
                 ...newProduct, 
                 price: Number(newProduct.price), 
                 stock: Number(newProduct.stock), 
+                subCategory: newProduct.category === 'Accessories' ? newProduct.subCategory : 'General',
                 imageUrls: [newProduct.imageUrls || 'https://via.placeholder.com/200'] // Wrap string configuration array fields 
             }; 
  
@@ -38,7 +39,7 @@ const AdminDashboard = () => {
             await axios.post('http://localhost:5000/api/products', payload, config); 
              
             alert("Product inventory line created securely!"); 
-            setNewProduct({ title: '', description: '', price: '', imageUrls: '', category: 'Men', stock: 10 }); 
+            setNewProduct({ title: '', description: '', price: '', imageUrls: '', category: 'Men', subCategory: 'General', stock: 10 }); 
             fetchInventory(); // Reload visual data tables listing elements 
         } catch (err) { 
             alert(err.response?.data?.message || "Failed administrative collection injection parameters."); 
@@ -82,11 +83,28 @@ const AdminDashboard = () => {
                         <input type="text" value={newProduct.imageUrls} onChange={(e) => setNewProduct({...newProduct, imageUrls: e.target.value})} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} placeholder="https://example.com/image.jpg" /> 
                          
                         <label style={{ display: 'block', margin: '10px 0 5px' }}>Catalog Category Group</label> 
-                        <select value={newProduct.category} onChange={(e) => setNewProduct({...newProduct, category: e.target.value})} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}> 
+                        <select value={newProduct.category} onChange={(e) => setNewProduct({...newProduct, category: e.target.value, subCategory: e.target.value === 'Accessories' ? 'Bags' : 'General'})} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}> 
                             <option value="Men">Men</option> 
                             <option value="Women">Women</option> 
+                            <option value="Kids">Kids</option>
                             <option value="Accessories">Accessories</option> 
                         </select> 
+
+                        {newProduct.category === 'Accessories' && (
+                            <>
+                                <label style={{ display: 'block', margin: '10px 0 5px' }}>Accessories Subcategory</label>
+                                <select
+                                    value={newProduct.subCategory || 'All'}
+                                    onChange={(e) => setNewProduct({ ...newProduct, subCategory: e.target.value })}
+                                    style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}
+                                >
+                                    <option value="Bags">Bags & Backpacks</option>
+                                    <option value="Belts">Premium Leather Belts</option>
+                                    <option value="Footwear">Footwear</option>
+                                    <option value="Watches">Luxury Timepieces</option>
+                                </select>
+                            </>
+                        )}
  
                         <button type="submit" style={{ width: '100%', marginTop: '20px', padding: '12px', background: 'red', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}> 
                             Commit to Master Catalog 
