@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom'; 
  
 const Home = () => { 
-    const categories = ['Men', 'Women', 'Accessories']; 
+    const categories = ['Men', 'Women', 'Kids', 'Accessories']; 
  
     return ( 
         <div style={{ fontFamily: 'Arial, sans-serif' }}> 

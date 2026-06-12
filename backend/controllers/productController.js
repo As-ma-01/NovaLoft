@@ -16,25 +16,15 @@ const getProducts = async (req, res) => {
         const { search, category, subCategory } = req.query;     
         const queryObject = {};      
         if (category && category !== 'All') {       
-            queryObject.category = category;     
+            queryObject.category = { $regex: `^${category}$`, $options: 'i' };     
         }     
         if (subCategory && subCategory !== 'All') {       
-            if (subCategory === 'Footwear') {
-                queryObject.$and = [...(queryObject.$and || []), buildFootwearMatch()];
-            } else {
-                queryObject.subCategory = subCategory;    
-            }
-        }
-        if (search) {      
-            queryObject.$and = [
-                ...(queryObject.$and || []),
-                {
-                    $or: [         
-                        { title: { $regex: search, $options: 'i' } },         
-                        { description: { $regex: search, $options: 'i' } }       
-                    ]
-                }
-            ];    
+            queryObject.subCategory = { $regex: `^${subCategory}$`, $options: 'i' };     
+        }     if (search) {       
+            queryObject.$or = [         
+                { title: { $regex: search, $options: 'i' } },         
+                { description: { $regex: search, $options: 'i' } }       
+            ];     
         }      
         const products = await Product.find(queryObject);     
         res.status(200).json(products);   

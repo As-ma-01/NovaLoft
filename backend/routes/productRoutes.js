@@ -3,25 +3,7 @@ const router = express.Router();
 const { getProducts, getProductById } = require('../controllers/productController'); 
 const { protect, admin } = require('../middleware/authMiddleware'); 
 const Product = require('../models/Product'); 
-
-const FOOTWEAR_KEYWORDS = ['shoe', 'shoes', 'sneaker', 'sneakers', 'sandal', 'sandals', 'loafer', 'loafers', 'boot', 'boots', 'trainer', 'trainers', 'oxford'];
-
-const inferAccessorySubCategory = ({ title = '', description = '', category, subCategory }) => {
-    if (category !== 'Accessories') {
-        return 'General';
-    }
-
-    if (subCategory && subCategory !== 'General') {
-        return subCategory;
-    }
-
-    const text = `${title} ${description}`.toLowerCase();
-    if (FOOTWEAR_KEYWORDS.some((keyword) => text.includes(keyword))) {
-        return 'Footwear';
-    }
-
-    return 'General';
-};
+  
 
 router.post('/:id/reviews', protect, async (req, res) => {   
     try {     

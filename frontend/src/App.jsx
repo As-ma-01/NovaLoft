@@ -6,7 +6,7 @@ import './App.css';
 // Page Imports 
 import Home from './pages/Home'; 
 import ProductListing from './pages/ProductListing'; 
-import ProductDetails from './pages/ProductDetails';
+import ProductDetail from './pages/ProductDetail'; 
 import Cart from './pages/Cart'; 
 import Checkout from './pages/Checkout'; 
 import Login from './pages/Login'; 
@@ -63,7 +63,7 @@ function App() {
         <Routes>           
           <Route path="/" element={<Home />} />           
           <Route path="/products" element={<ProductListing />} />           
-          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/products/:id" element={<ProductDetail />} />           
           <Route path="/cart" element={<Cart />} />           
           <Route path="/login" element={<Login />} />           
           <Route path="/register" element={<Register />} />           
