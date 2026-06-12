@@ -1,20 +1,40 @@
 const Product = require('../models/Product'); 
+
+const FOOTWEAR_KEYWORDS = ['shoe', 'shoes', 'sneaker', 'sneakers', 'sandal', 'sandals', 'loafer', 'loafers', 'boot', 'boots', 'trainer', 'trainers', 'oxford'];
+
+const buildFootwearMatch = () => ({
+    $or: [
+        { subCategory: 'Footwear' },
+        { title: { $regex: FOOTWEAR_KEYWORDS.join('|'), $options: 'i' } },
+        { description: { $regex: FOOTWEAR_KEYWORDS.join('|'), $options: 'i' } }
+    ]
+});
  
 // 1. GET ALL PRODUCTS (With Search and Filtering Features) 
 const getProducts = async (req, res) => {   
     try {     
         const { search, category, subCategory } = req.query;     
-        let queryObject = {};      
+        const queryObject = {};      
         if (category && category !== 'All') {       
             queryObject.category = category;     
         }     
         if (subCategory && subCategory !== 'All') {       
-            queryObject.subCategory = subCategory;     
-        }     if (search) {       
-            queryObject.$or = [         
-                { title: { $regex: search, $options: 'i' } },         
-                { description: { $regex: search, $options: 'i' } }       
-            ];     
+            if (subCategory === 'Footwear') {
+                queryObject.$and = [...(queryObject.$and || []), buildFootwearMatch()];
+            } else {
+                queryObject.subCategory = subCategory;    
+            }
+        }
+        if (search) {      
+            queryObject.$and = [
+                ...(queryObject.$and || []),
+                {
+                    $or: [         
+                        { title: { $regex: search, $options: 'i' } },         
+                        { description: { $regex: search, $options: 'i' } }       
+                    ]
+                }
+            ];    
         }      
         const products = await Product.find(queryObject);     
         res.status(200).json(products);   
