@@ -3,63 +3,114 @@ import React from 'react';
 import { Link } from 'react-router-dom'; 
 
 const Home = () => { 
-    // These exact category strings match your MongoDB schema expectations
+    // Preserving your 4 database-mapped category strings cleanly
     const categories = ['Men', 'Women', 'Kids', 'Accessories'];
 
     return ( 
-        <div style={{ fontFamily: 'Arial, sans-serif' }}> 
+        <div style={{ 
+            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif', 
+            backgroundColor: '#FFFFFF', 
+            minHeight: '100vh',
+            color: '#1A1A1A'
+        }}> 
             
-            {/* Hero Section */} 
+            {/* Ultra-Minimal, Low-Profile Hero Section */} 
             <div style={{  
-                background: '#f4f4f4',  
-                padding: '80px 20px',  
-                textAlign: 'center',  
-                borderBottom: '1px solid #ddd'  
+                backgroundColor: '#FFFFFF',  
+                padding: '70px 40px 50px 40px', // Tight, deliberate spacing
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center', 
+                textAlign: 'center',
+                borderBottom: '1px solid #F0F0F0' // Whisper-thin minimalist divider line
             }}> 
-                <h1 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>Elevate Your Style</h1> 
-                <p style={{ color: '#666', fontSize: '1.1rem', marginBottom: '20px' }}> 
-                    Discover the latest trends in our premium curated clothing lines. 
+                <h1 style={{ 
+                    fontSize: '1.6rem', // Significantly downsized for quiet luxury appeal
+                    marginBottom: '10px',
+                    fontWeight: '300', // Light font weight for editorial styling
+                    letterSpacing: '4px', // Elegant wide character kerning
+                    textTransform: 'uppercase'
+                }}>
+                    Nova Loft
+                </h1> 
+                
+                <p style={{ 
+                    color: '#707070', // Soft, delicate gray for a clean secondary hierarchy
+                    fontSize: '0.85rem', 
+                    marginBottom: '24px',
+                    maxWidth: '400px',
+                    lineHeight: '1.6',
+                    letterSpacing: '0.5px'
+                }}> 
+                    Premium clothing lines curated for modern lifestyles.
                 </p> 
+
                 <Link to="/products"> 
                     <button style={{  
-                        background: '#000',  
-                        color: '#fff',  
-                        padding: '12px 24px',  
+                        background: '#1A1A1A', // Sharp solid contrast accent
+                        color: '#FFFFFF',  
+                        padding: '10px 28px',  
                         border: 'none',  
+                        borderRadius: '0px', // Perfectly square corners look premium and clean
                         cursor: 'pointer', 
-                        fontSize: '1rem',
-                        fontWeight: 'bold'
-                    }}> 
-                        Shop Latest Arrivals 
+                        fontSize: '0.8rem',
+                        fontWeight: '500',
+                        letterSpacing: '1.5px',
+                        textTransform: 'uppercase',
+                        transition: 'opacity 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.opacity = '0.8'}
+                    onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
+                    > 
+                        Explore
                     </button> 
                 </Link> 
             </div> 
 
-            {/* Category Grid Section */} 
-            <div style={{ maxWidth: '1200px', margin: '40px auto', padding: '0 20px' }}> 
-                <h2 style={{ textAlign: 'center', marginBottom: '30px' }}>Shop by Category</h2> 
+            {/* Flat Layout Minimalist Grid Section */} 
+            <div style={{ maxWidth: '960px', margin: '40px auto', padding: '0 30px' }}> 
                 <div style={{ 
                     display: 'grid', 
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-                    gap: '20px' 
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
+                    gap: '16px' 
                 }}> 
                     {categories.map((cat) => ( 
                         <Link 
                             key={cat} 
                             to={`/products?category=${cat}`} 
-                            style={{ textDecoration: 'none', color: '#000' }}
+                            style={{ textDecoration: 'none' }}
                         > 
                             <div style={{  
-                                border: '1px solid #ccc',  
-                                padding: '40px 20px',  
-                                textAlign: 'center',  
-                                background: '#fff', 
-                                fontWeight: 'bold', 
-                                textTransform: 'uppercase', 
-                                letterSpacing: '1px',
-                                transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-                            }}> 
-                                {cat} Collection &rarr; 
+                                backgroundColor: '#FFFFFF', 
+                                height: '64px', // Extremely compact, low-profile height
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                padding: '10px 20px',  
+                                borderRadius: '0px', // Flat edges
+                                border: '1px solid #E5E5E5', // Clean, crisp framing boxes
+                                transition: 'all 0.2s ease'
+                            }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.borderColor = '#1A1A1A'; // Soft interaction indicator
+                                e.currentTarget.style.backgroundColor = '#FAFAFA';
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.borderColor = '#E5E5E5';
+                                e.currentTarget.style.backgroundColor = '#FFFFFF';
+                            }}
+                            > 
+                                <span style={{
+                                    margin: 0,
+                                    fontWeight: '400', 
+                                    textTransform: 'lowercase', // Sophisticated boutique formatting style
+                                    fontStyle: 'italic',
+                                    letterSpacing: '1px',
+                                    color: '#444444', 
+                                    fontSize: '0.9rem'
+                                }}>
+                                    {cat} collection
+                                </span> 
                             </div> 
                         </Link> 
                     ))} 
