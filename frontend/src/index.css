@@ -109,3 +109,39 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+/* Add this to the bottom of your frontend/src/index.css file */
+
+@media (max-width: 1024px) {
+  .product-uniform-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-uniform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 15px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-uniform-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+}
+/* frontend/src/index.css */
+body {
+  margin: 0;
+  background-color: #FFFFFF !important;
+  color: #1A1A1A !important;
+  /* Montserrat for body text */
+  font-family: 'Montserrat', sans-serif; 
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Playfair Display for all Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+}

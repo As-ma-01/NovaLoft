@@ -13,7 +13,11 @@ import Login from './pages/Login';
 import Register from './pages/Register'; 
 import Profile from './pages/Profile'; 
 import AdminDashboard from './pages/AdminDashboard'; 
-import ProtectedRoute from './components/ProtectedRoute';  
+import ProtectedRoute from './components/ProtectedRoute'; 
+import Wishlist from "./pages/Wishlist.jsx";
+import Collections from "./pages/Collections.jsx";
+
+
 function App() {   
   const token = localStorage.getItem('token');   
   const user = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : null;    
@@ -69,7 +73,9 @@ function App() {
           <Route path="/register" element={<Register />} />           
           <Route path="/checkout" element={<Checkout />} />           
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />           
-          <Route path="/admin" element={<AdminDashboard />} />         
+          <Route path="/admin" element={<AdminDashboard />} />  
+          <Route path="/wishlist" element={<Wishlist />} />       
+          <Route path="/collections" element={<Collections />} />       
         </Routes>      
       </main>        
     {/* 2. MINIMALISTIC PROFESSIONAL ABOUT US FOOTER */}       
