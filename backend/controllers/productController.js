@@ -11,19 +11,18 @@ const buildFootwearMatch = () => ({
 });
  
 // 1. GET ALL PRODUCTS (With Search, Category, and SubCategory Filtering) 
-// backend/controllers/productController.js
 const getProducts = async (req, res) => {   
     try {     
         const { search, category, subCategory } = req.query;     
         const queryObject = {};      
 
-        // 1. Match category with regex whitespace trimming and case-insensitivity [cite: 60]
+        // 1. Match category with regex whitespace trimming and case-insensitivity
         if (category && category !== 'All') {       
             const trimmedCategory = category.trim();
             queryObject.category = { $regex: `^\\s*${trimmedCategory}\\s*$`, $options: 'i' };     
         }     
 
-        // 2. Crucial Fix: Only apply subCategory filter if provided and NOT 'All' [cite: 440]
+        // 2. Crucial Fix: Only apply subCategory filter if provided and NOT 'All'
         if (subCategory && subCategory !== 'All') { 
             const trimmedSub = subCategory.trim();
             
@@ -38,7 +37,7 @@ const getProducts = async (req, res) => {
             }
         }     
 
-        // 3. Handle text search input over trimmed titles and descriptions [cite: 312, 313]
+        // 3. Handle text search input over trimmed titles and descriptions
         if (search) {       
             const trimmedSearch = search.trim();
             queryObject.$or = [         
@@ -47,14 +46,15 @@ const getProducts = async (req, res) => {
             ];     
         }      
       
-        // Fetch the perfectly filtered product collection from MongoDB [cite: 319]
+        // Fetch the perfectly filtered product collection from MongoDB
         const products = await Product.find(queryObject);     
         res.status(200).json(products);   
     } catch (error) {     
         res.status(500).json({ message: "Server Error", error: error.message });   
     } 
 };
-// 2. GET SINGLE PRODUCT DETAILS [cite: 326]
+
+// 2. GET SINGLE PRODUCT DETAILS 
 const getProductById = async (req, res) => { 
     try { 
         const product = await Product.findById(req.params.id); 
@@ -64,5 +64,37 @@ const getProductById = async (req, res) => {
         res.status(500).json({ message: "Server Error", error: error.message }); 
     } 
 }; 
+
+// 3. UPDATE LIVE PRODUCT (Handles data payload updates from frontend dashboard inline edits)
+const updateProduct = async (req, res) => {
+    try {
+        const { title, description, price, imageUrls, category, subCategory, stock, sizes } = req.body;
+        
+        const product = await Product.findById(req.params.id);
+
+        if (product) {
+            product.title = title || product.title;
+            product.description = description || product.description;
+            product.price = price !== undefined ? price : product.price;
+            product.imageUrls = imageUrls || product.imageUrls;
+            product.category = category || product.category;
+            product.subCategory = subCategory || product.subCategory;
+            product.stock = stock !== undefined ? stock : product.stock;
+            product.sizes = sizes || product.sizes;
+
+            const updatedProduct = await product.save();
+            res.status(200).json(updatedProduct);
+        } else {
+            res.status(404).json({ message: "Product not found in system collections" });
+        }
+    } catch (err) {
+        res.status(500).json({ message: "Server error updating product parameters", error: err.message });
+    }
+};
  
-module.exports = { getProducts, getProductById }; 
+// Exporting all modules safely together
+module.exports = { 
+    getProducts, 
+    getProductById, 
+    updateProduct 
+};

@@ -1,6 +1,7 @@
 const express = require('express'); 
 const router = express.Router(); 
-const { getProducts, getProductById } = require('../controllers/productController'); 
+// AT THE TOP OF THE FILE:
+const { getProducts, getProductById, updateProduct } = require('../controllers/productController');
 const { protect, admin } = require('../middleware/authMiddleware'); 
 const Product = require('../models/Product'); 
 
@@ -13,6 +14,11 @@ router.get('/', getProducts);
 
 // Get single product details by ID (must sit safely above other /:id routes if possible)
 router.get('/:id', getProductById);
+
+
+// Add this line alongside your other product routes
+router.put('/:id', protect, admin, updateProduct);
+
 
 
 // ==========================================
