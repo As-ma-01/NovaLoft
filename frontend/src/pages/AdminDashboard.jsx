@@ -78,37 +78,27 @@ const AdminDashboard = () => {
             alert(err.response?.data?.message || "Failed administrative collection injection parameters."); 
         } 
     };
+
     // Handle Editing Live Product
     const handleUpdateProduct = async (e) => {
         e.preventDefault();
         try {
             const token = localStorage.getItem('token');
             
-            // Fixed: Safely parse sizes whether it's an array from the DB or a comma-separated string from the input
-            let editSizesArray = [];
-            if (editingProduct.sizes) {
-                if (typeof editingProduct.sizes === 'string') {
-                    editSizesArray = editingProduct.sizes.split(',').map(sz => sz.trim().toUpperCase()).filter(Boolean);
-                } else if (Array.isArray(editingProduct.sizes)) {
-                    editSizesArray = editingProduct.sizes;
-                }
-            }
-
-            // Fixed: Ensure imageUrls maps correctly into an array without causing undefined crashes
-            let finalImages = ['https://via.placeholder.com/200'];
-            if (editingProduct.imageUrls) {
-                if (Array.isArray(editingProduct.imageUrls)) {
-                    finalImages = editingProduct.imageUrls;
-                } else if (typeof editingProduct.imageUrls === 'string' && editingProduct.imageUrls.trim()) {
-                    finalImages = editingProduct.imageUrls.split(',').map(url => url.trim()).filter(Boolean);
-                }
-            }
+            // Re-apply size parser configurations to edit workflow payload
+            const editSizesArray = ['Men', 'Women'].includes(editingProduct.category) && editingProduct.sizes
+                ? typeof editingProduct.sizes === 'string' 
+                    ? editingProduct.sizes.split(',').map(sz => sz.trim().toUpperCase()).filter(Boolean)
+                    : editingProduct.sizes
+                : [];
 
             const payload = {
                 ...editingProduct,
                 price: Number(editingProduct.price),
                 stock: Number(editingProduct.stock),
-                imageUrls: finalImages,
+                imageUrls: Array.isArray(editingProduct.imageUrls) 
+                    ? editingProduct.imageUrls 
+                    : [editingProduct.imageUrls.trim()],
                 sizes: editSizesArray
             };
 
@@ -127,7 +117,6 @@ const AdminDashboard = () => {
             alert(err.response?.data?.message || "Failed administrative collection update parameters.");
         }
     };
-
 
     // Handle Deleting Product
     const handleDeleteProduct = async (id) => { 
