@@ -16,10 +16,13 @@ const app = express();
 app.use(cors());
 app.use(express.json()); // Allows backend to parse JSON data sent by frontend
 
-// Add this line inside your backend/server.js to mount your authentication pipeline
+// system mounted application pipelines
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/products', require('./routes/productRoutes'));
 app.use('/api/orders', require('./routes/orderRoutes'));
+
+// 🚀 Injected secure admin-only user management pipeline
+app.use('/api/users', require('./routes/userRoutes'));
 
 // Basic Test Route
 app.get('/', (req, res) => {

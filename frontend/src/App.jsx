@@ -51,7 +51,7 @@ function App() {
               <Link to="/products" title="Catalog" style={{ color: '#333' }}><ShoppingBag size={22} /></Link>           
               <Link to="/cart" title="Shopping Cart" style={{ color: '#333', position: 'relative' }}><ShoppingCart size={22} /></Link>                      
               
-              {/* FIXED: Allowed access to the wishlist icon smoothly so local storage data syncs without a token barrier */}
+              {/* Allowed access to the wishlist icon smoothly so local storage data syncs without a token barrier */}
               <Link to="/wishlist" title="My Wishlist" style={{ color: '#333' }}><Heart size={22} /></Link>                      
               
               {token && user?.isAdmin && (             
@@ -87,7 +87,10 @@ function App() {
               <Route path="/register" element={<Register />} />           
               <Route path="/checkout" element={<Checkout />} />           
               <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />           
-              <Route path="/admin" element={<AdminDashboard />} />  
+              
+              {/* SECURED: Routed the comprehensive admin dashboard with an admin protection rule flag */}
+              <Route path="/admin" element={<ProtectedRoute adminOnly={true}><AdminDashboard /></ProtectedRoute>} />  
+              
               <Route path="/wishlist" element={<Wishlist />} />       
               <Route path="/collections" element={<Collections />} />       
             </Routes>      
@@ -105,7 +108,7 @@ function App() {
                 <ul style={{ listStyle: 'none', padding: 0, lineHeight: '2' }}>               
                   <li>• Secure cloud credential isolation algorithms.</li>              
                   <li>• Sustainable material pipeline tracing modules.</li>               
-                  <li>• Unified parallel Git development infrastructure.</li>              
+                  <li>• Unified parallel Git development infrastructure.</li>               
                 </ul>           
               </div>           
               <div>             
@@ -115,7 +118,7 @@ function App() {
             </div>        
             <div style={{ borderTop: '1px solid #e2e2e2', marginTop: '30px', paddingTop: '20px', textAlign: 'center', fontSize: '0.8rem', color: '#999' }}>           
               &copy; 2026 Nova Loft Cloud Engineering Phase. All Rights Reserved. Delivered via Novaloft Team Clusters.        
-            </div>      
+            </div>        
           </footer>     
         </Router>   
       </WishlistProvider>
