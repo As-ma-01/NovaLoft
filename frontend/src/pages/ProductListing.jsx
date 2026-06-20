@@ -3,15 +3,12 @@ import React, { useState, useEffect, useContext } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { CartContext } from '../context/CartContext';
-import { WishlistContext } from '../context/WishlistContext';
-import { Heart } from 'lucide-react';
 
 const ProductListing = () => {
-    // 1. Consume Global State Hooks safely
-    const { wishlistItems, toggleWishlist } = useContext(WishlistContext);
+    // Consume Global State Hooks cleanly with fallback guards (Wishlist dependency completely removed)
     const { addToCart } = useContext(CartContext);
 
-    // 2. Component Layout States
+    // Component Layout States
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
@@ -22,12 +19,12 @@ const ProductListing = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
-    // 3. Synchronize routing query parameter configurations directly from active URL address bar
+    // Synchronize routing query parameter configurations directly from active URL address bar
     const params = new URLSearchParams(location.search);
     const category = params.get('category') || 'All';
     const subCategory = params.get('subCategory') || 'All';
 
-    // 4. Single Unified Data Fetching Synchronization Hook
+    // Single Unified Data Fetching Synchronization Hook
     useEffect(() => {
         const fetchProducts = async () => {
             setLoading(true);
@@ -67,15 +64,17 @@ const ProductListing = () => {
         fetchProducts();
     }, [location.search, search, category, subCategory]);
 
-    // 5. Safe Image fallback check validator (FIXED: Extracts index 0 cleanly if array)
+    // Image Validator: Safely extracts index 0 if it is an array to prevent rendering crashes
     const getImageSrc = (product) => {
         if (product && product.imageUrls) {
-            return Array.isArray(product.imageUrls) ? product.imageUrls : product.imageUrls;
+            return Array.isArray(product.imageUrls) && product.imageUrls.length > 0 
+                ? product.imageUrls 
+                : (typeof product.imageUrls === 'string' ? product.imageUrls : 'https://via.placeholder.com/300x400');
         }
         return 'https://via.placeholder.com/300x400';
     };
 
-    // 6. Direct Purchase Option ("Buy It Now") Handler
+    // Direct Purchase Option ("Buy It Now") Handler
     const handleDirectInstantPurchase = (product) => {
         if (addToCart) {
             addToCart(product); // Injects the product into the cart context layout state pipeline
@@ -177,10 +176,6 @@ const ProductListing = () => {
                     gap: '40px 25px' 
                 }}>
                     {products.map((product) => {
-                        const isWishlisted = wishlistItems 
-                            ? wishlistItems.some((item) => item._id === product._id) 
-                            : false;
-
                         return (
                             <div
                                 key={product._id}
@@ -249,38 +244,6 @@ const ProductListing = () => {
                                 >
                                     Add to Bag
                                 </button>
-
-                                {/* WISHLIST TOGGLE OVERLAY HEART */}
-                                <button
-                                    onClick={(e) => {
-                                        e.stopPropagation(); 
-                                        if (toggleWishlist) {
-                                            toggleWishlist(product);
-                                        }
-                                    }}
-                                    style={{ 
-                                        background: '#FFFFFF', 
-                                        border: '1px solid #E5E5E5', 
-                                        borderRadius: '50%',
-                                        width: '32px',
-                                        height: '32px',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        cursor: 'pointer', 
-                                        position: 'absolute', 
-                                        top: '10px', 
-                                        right: '10px', 
-                                        zIndex: 5,
-                                        boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
-                                    }}
-                                >
-                                    <Heart 
-                                        size={16} 
-                                        fill={isWishlisted ? '#E76F51' : 'none'} 
-                                        color={isWishlisted ? '#E76F51' : '#1A1A1A'} 
-                                    />
-                                </button>
                             </div>
                         );
                     })}
@@ -317,7 +280,7 @@ const ProductListing = () => {
                             />
                         </div>
 
-                        {/* RIGHT DETAIL COLUMN: Injected with comprehensive metadata parameters */}
+                        {/* RIGHT DETAIL COLUMN */}
                         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                             <div>
                                 <span style={{ display: 'block', fontSize: '0.7rem', color: '#888888', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '8px' }}>
