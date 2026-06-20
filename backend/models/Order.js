@@ -31,7 +31,20 @@ const orderSchema = new mongoose.Schema({
     }, 
     totalPrice: { type: Number, required: true, default: 0.0 }, 
     isPaid: { type: Boolean, required: true, default: false }, 
-    paidAt: { type: Date } 
+    paidAt: { type: Date },
+    status: { 
+        type: String, 
+        required: true, 
+        default: 'Processing' 
+    },
+    isDelivered: { 
+        type: Boolean, 
+        required: true, 
+        default: false 
+    },
+    deliveredAt: { 
+        type: Date 
+    } 
 }, { timestamps: true }); 
  
-module.exports = mongoose.model('Order', orderSchema); 
+module.exports = mongoose.model('Order', orderSchema);
