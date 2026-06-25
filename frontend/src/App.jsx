@@ -16,10 +16,32 @@ import AdminDashboard from './pages/AdminDashboard';
 import ProtectedRoute from './components/ProtectedRoute'; 
 import Collections from './pages/Collections.jsx';
 
-function App() {   
-  const token = localStorage.getItem('token');   
-  const user = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : null;    
-  
+function App() {    
+  // 1. Initialize auth state inside React's lifecycle tracking state hooks
+  const [token, setToken] = React.useState(() => localStorage.getItem('token'));   
+  const [user, setUser] = React.useState(() => 
+    localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : null
+  );
+
+  // 2. State explicitly to handle a smooth fade execution
+  const [isNavFading, setIsNavFading] = React.useState(false);
+
+  // 3. Keep state synchronized with live user logins automatically
+  React.useEffect(() => {
+    const handleStorageSync = () => {
+      setIsNavFading(true);
+      setTimeout(() => {
+        setToken(localStorage.getItem('token'));
+        setUser(localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : null);
+        setIsNavFading(false);
+      }, 150); // Small visual break duration for fading out elements nicely
+    };
+
+    // Listen for custom trigger events set off inside your login handler page
+    window.addEventListener('auth-login-success', handleStorageSync);
+    return () => window.removeEventListener('auth-login-success', handleStorageSync);
+  }, []);
+
   const handleLogout = () => {     
     localStorage.removeItem('token');     
     localStorage.removeItem('user');     
@@ -27,44 +49,44 @@ function App() {
   };    
 
   return (     
-    <Router>     
-      {/* 1. NAV BAR WITH WISHLIST LINK AND PROVIDER WRAPPER COMPLETELY REMOVED */}      
+    <Router>      
       <header style={{ padding: '15px 30px', borderBottom: '1px solid #ddd', backgroundColor: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 2px 5px rgba(0,0,0,0.05)', position: 'sticky', top: 0, zIndex: 100 }}>         
         <h1 style={{ margin: 0, fontSize: '1.6rem', letterSpacing: '2px', fontWeight: '900' }}>           
           <Link to="/" style={{ color: '#000', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '5px' }}>             
             <span style={{ background: '#000', color: '#fff', padding: '2px 8px', borderRadius: '4px' }}>N</span> 
-              NOVA LOFT           
+             NOVA LOFT           
           </Link>         
         </h1>          
         
         <nav style={{ display: 'flex', alignItems: 'center', gap: '25px' }}>           
           <Link to="/" title="Home" style={{ color: '#333' }}><HomeIcon size={22} /></Link>           
           <Link to="/products" title="Catalog" style={{ color: '#333' }}><ShoppingBag size={22} /></Link>           
-          <Link to="/cart" title="Shopping Cart" style={{ color: '#333', position: 'relative' }}><ShoppingCart size={22} /></Link>                       
+          <Link to="/cart" title="Shopping Cart" style={{ color: '#333', position: 'relative' }}><ShoppingCart size={22} /></Link>                      
           
           {token && user?.isAdmin && (             
             <Link to="/admin" title="Admin Dashboard" style={{ color: 'orange' }}><ShieldCheck size={22} /></Link>           
           )}            
           
-          {/* USER IDENTITY STATUS NODE */}           
-          {token && user ? (             
-            <div style={{ display: 'flex', alignItems: 'center', gap: '15px', borderLeft: '1px solid #ccc', paddingLeft: '15px' }}>               
-              <Link to="/profile" title="View Profile" style={{ color: '#333', display: 'flex', alignItems: 'center', gap: '5px', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 'bold' }}>                 
-                <User size={20} />                 
-                <span>Hi, {user.username}</span>               
-              </Link>               
-              <button onClick={handleLogout} title="Sign Out" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'red', padding: 0 }}><LogOut size={20} /></button>             
-            </div>           
-          ) : (             
-            <div style={{ display: 'flex', gap: '15px', fontSize: '0.9rem' }}>               
-              <Link to="/login" style={{ color: '#000', textDecoration: 'none', fontWeight: 'bold', border: '1px solid #000', padding: '6px 14px', borderRadius: '4px' }}>Login</Link>               
-              <Link to="/register" style={{ color: '#fff', background: '#000', textDecoration: 'none', fontWeight: 'bold', padding: '6px 14px', borderRadius: '4px' }}>Sign Up</Link>             
-            </div>           
-          )}         
+          {/* WRAP SYSTEM AUTH CONTROLS IN THE TRANSITION CONTAINER */}
+          <div className={`auth-zone-container auth-fade-node ${isNavFading ? 'auth-fade-out' : ''}`}>
+            {token && user ? (             
+              <div style={{ display: 'flex', alignItems: 'center', gap: '15px', borderLeft: '1px solid #ccc', paddingLeft: '15px' }}>               
+                <Link to="/profile" title="View Profile" style={{ color: '#333', display: 'flex', alignItems: 'center', gap: '5px', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 'bold' }}>                 
+                  <User size={20} />                 
+                  <span>Hi, {user.username}</span>               
+                </Link>               
+                <button onClick={handleLogout} title="Sign Out" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'red', padding: 0 }}><LogOut size={20} /></button>             
+              </div>           
+            ) : (             
+              <div style={{ display: 'flex', gap: '15px', fontSize: '0.9rem' }}>               
+                <Link to="/login" style={{ color: '#000', textDecoration: 'none', fontWeight: 'bold', border: '1px solid #000', padding: '6px 14px', borderRadius: '4px' }}>Login</Link>               
+                <Link to="/register" style={{ color: '#fff', background: '#000', textDecoration: 'none', fontWeight: 'bold', padding: '6px 14px', borderRadius: '4px' }}>Sign Up</Link>             
+              </div>           
+            )}          
+          </div>
         </nav>       
       </header>        
       
-      {/* VIEWPORT CONTROLLER CONTENT AREA */}       
       <main style={{ minHeight: '75vh', padding: '30px 20px', maxWidth: '1200px', margin: '0 auto' }}>         
         <Routes>           
           <Route path="/" element={<Home />} />           
@@ -80,7 +102,6 @@ function App() {
         </Routes>       
       </main>        
       
-      {/* MINIMALISTIC ABOUT FOOTER */}       
       <footer style={{ borderTop: '1px solid #eee', backgroundColor: '#f9f9f9', padding: '40px 20px', fontSize: '0.9rem', color: '#555', marginTop: '5px' }}>         
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '30px', textAlign: 'left' }}>           
           <div>             
@@ -106,6 +127,6 @@ function App() {
       </footer>      
     </Router>   
   ); 
-}   
+}
 
 export default App;

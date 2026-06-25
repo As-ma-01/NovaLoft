@@ -5,7 +5,7 @@ import axios from 'axios';
 import { CartContext } from '../context/CartContext';
 
 const ProductListing = () => {
-    // Consume Global State Hooks cleanly with fallback guards (Wishlist dependency completely removed)
+    // Consume Global State Hooks cleanly with fallback guards
     const { addToCart } = useContext(CartContext);
 
     // Component Layout States
@@ -36,7 +36,8 @@ const ProductListing = () => {
                     queryParams.push(`category=${category.toLowerCase()}`);
                 }
                 if (subCategory && subCategory !== 'All') {
-                    queryParams.push(`subCategory=${subCategory.toLowerCase()}`);
+                    // 🔄 FIX: Pass the exact string down to the backend query pipeline cleanly
+                    queryParams.push(`subCategory=${encodeURIComponent(subCategory.toLowerCase())}`);
                 }
                 if (search) {
                     queryParams.push(`search=${encodeURIComponent(search)}`);
@@ -61,7 +62,11 @@ const ProductListing = () => {
             }
         };
 
-        fetchProducts();
+        const delayDebounceFn = setTimeout(() => {
+            fetchProducts();
+        }, 300); // 300ms debounce buffer to handle real-time search typing fluidly
+
+        return () => clearTimeout(delayDebounceFn);
     }, [location.search, search, category, subCategory]);
 
     // Image Validator: Safely extracts index 0 if it is an array to prevent rendering crashes
@@ -78,7 +83,7 @@ const ProductListing = () => {
     const handleDirectInstantPurchase = (product) => {
         if (addToCart) {
             addToCart(product); // Injects the product into the cart context layout state pipeline
-            navigate('/checkout'); // Instantly forwards your buyer to Pravya's billing gateway
+            navigate('/checkout'); // Instantly forwards your buyer to billing gateway
         }
     };
 
@@ -151,11 +156,12 @@ const ProductListing = () => {
                         }}
                         style={{ padding: '10px 15px', border: '1px solid #E5E5E5', borderRadius: '0px', backgroundColor: '#FFFFFF', fontSize: '0.85rem', cursor: 'pointer' }}
                     >
+                        {/* 🔄 FIXED OPTION STRINGS: Matches backend repository values exactly */}
                         <option value="All">All Kids Types</option>
-                        <option value="Infants">Infants (0-2 Yrs)</option>
-                        <option value="Boys">Boys Clothing</option>
-                        <option value="Girls">Girls Clothing</option>
-                        <option value="Toys">Toys & Games</option>
+                        <option value="Infants (0-2 Yrs)">Infants (0-2 Yrs)</option>
+                        <option value="Boys Clothing">Boys Clothing</option>
+                        <option value="Girls Clothing">Girls Clothing</option>
+                        <option value="Toys & Games">Toys & Games</option>
                     </select>
                 )}
             </div>
@@ -216,7 +222,7 @@ const ProductListing = () => {
                                     </div>
                                 </div>
 
-                                {/* ADD TO CART BUTTON - Styled elegantly for the row view */}
+                                {/* ADD TO CART BUTTON */}
                                 <button
                                     onClick={(e) => {
                                         e.stopPropagation(); 
@@ -316,7 +322,7 @@ const ProductListing = () => {
                                 </div>
                             </div>
 
-                            {/* TWO-BUTTON ACTION BLOCK: Add to Bag vs Instant Direct Checkout Purchase */}
+                            {/* ACTION BUTTONS */}
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                                 <button 
                                     onClick={() => { if (addToCart) addToCart(selectedProduct); setSelectedProduct(null); }}
