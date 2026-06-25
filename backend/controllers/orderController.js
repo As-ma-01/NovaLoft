@@ -71,9 +71,24 @@ const updateOrderStatus = async (req, res) => {
     }
 };
 
-// Merged exports ensuring all three controllers are available to your routes
+// Add this to orderController.js
+const deleteOrder = async (req, res) => {
+    try {
+        const order = await Order.findById(req.params.id);
+        if (!order) {
+            return res.status(404).json({ message: "Order not found" });
+        }
+        await order.deleteOne();
+        res.status(200).json({ message: "Order removed successfully" });
+    } catch (error) {
+        res.status(500).json({ message: "Failed to delete order", error: error.message });
+    }
+};
+
+// Update your module.exports
 module.exports = { 
     addOrderItems, 
-    getAllOrders,
-    updateOrderStatus
+    getAllOrders, 
+    updateOrderStatus,
+    deleteOrder // Ensure this is exported
 };
