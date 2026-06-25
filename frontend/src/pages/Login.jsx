@@ -15,12 +15,17 @@ const Login = () => {
             const res = await axios.post('http://localhost:5000/api/auth/login', formData);
             localStorage.setItem('token', res.data.token); 
             localStorage.setItem('user', JSON.stringify(res.data.user));
+            
+            // DISPATCH TRANSITION EVENT RIGHT HERE
+            window.dispatchEvent(new Event('auth-login-success'));
+
             setSuccess(true);
             setTimeout(() => navigate('/'), 1500);
         } catch (err) { 
             setError(err.response?.data?.message || "Unable to reach the server. Please try again."); 
         } 
     };
+
     return ( 
          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', padding: '20px' }}> 
             <div style={{ width: '100%', maxWidth: '400px' }}>
@@ -43,7 +48,7 @@ const Login = () => {
         </div> 
     ); 
 }; 
- 
+
 export default Login;
 
 

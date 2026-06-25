@@ -1,15 +1,15 @@
 const express = require('express');
 const router = express.Router();
 
-// Import the admin functions from your userController
+// Imports from controller
 const { getAllUsers, toggleBanUser, deleteUser } = require('../controllers/userController');
 
-// Import authorization token verification middlewares
+// Imports from middleware
 const { protect, admin } = require('../middleware/authMiddleware');
 
-// Mount the admin-only middleware across all management endpoint workflows
+// Route definitions
 router.get('/', protect, admin, getAllUsers);
-router.put('/:id/ban', protect, admin, toggleBanUser);
+router.put('/ban/:id', protect, admin, toggleBanUser);
 router.delete('/:id', protect, admin, deleteUser);
 
 module.exports = router;

@@ -25,9 +25,11 @@ const AdminDashboard = () => {
     const [newProduct, setNewProduct] = useState(initialFormState); 
 
     // Synchronize catalog assets, user transactions, and master profiles simultaneously
-    const fetchMasterData = async () => { 
+    const fetchMasterData = async (isInitial = false) => { 
         try { 
-            setLoading(true);
+            if (isInitial) {
+                setLoading(true);
+            }
             const token = localStorage.getItem('token');
             const config = { headers: { 'Authorization': `Bearer ${token}` } };
 
@@ -45,12 +47,14 @@ const AdminDashboard = () => {
         } catch (err) { 
             console.error("Dashboard metric parser layer connection exception:", err); 
         } finally { 
-            setLoading(false); 
+            if (isInitial) {
+                setLoading(false); 
+            }
         } 
     }; 
 
     useEffect(() => { 
-        fetchMasterData(); 
+        fetchMasterData(true); // Show loading screen ONLY on initial mount
     }, []); 
 
     // Helper: Compute live item metric counts across customer receipts
@@ -86,7 +90,7 @@ const AdminDashboard = () => {
             const res = await axios.put(`http://localhost:5000/api/users/${userId}/ban`, {}, config);
             alert(res.data.message);
             
-            await fetchMasterData();
+            await fetchMasterData(false);
         } catch (err) {
             alert(err.response?.data?.message || "Failed to update user privilege state.");
         }
@@ -102,7 +106,7 @@ const AdminDashboard = () => {
             const res = await axios.delete(`http://localhost:5000/api/users/${userId}`, config);
             alert(res.data.message);
             
-            await fetchMasterData();
+            await fetchMasterData(false);
         } catch (err) {
             alert(err.response?.data?.message || "Failed to erase user profile resource.");
         }
@@ -115,11 +119,25 @@ const AdminDashboard = () => {
             const config = { headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' } };
             
             await axios.put(`http://localhost:5000/api/orders/${orderId}/status`, { status: targetStatus }, config);
-            alert(`Order registry modified to state: ${targetStatus}`);
             
-            await fetchMasterData();
+            await fetchMasterData(false);
         } catch (err) {
             alert(err.response?.data?.message || "Failed to update tracking profile indices.");
+        }
+    };
+
+    // ADMINISTRATIVE OVERRIDE DELETION HANDLER FOR ORDERS
+    const handleAdminDeleteOrder = async (orderId) => {
+        if (window.confirm("CRITICAL WARNING: Force delete this order permanently from database records?")) {
+            try {
+                const token = localStorage.getItem('token');
+                const config = { headers: { 'Authorization': `Bearer ${token}` } };
+
+                await axios.delete(`http://localhost:5000/api/orders/${orderId}`, config);
+                setOrders(prevOrders => prevOrders.filter(o => o._id !== orderId));
+            } catch (err) {
+                alert(err.response?.data?.message || "Failed to process the admin deletion request.");
+            }
         }
     };
 
@@ -152,35 +170,38 @@ const AdminDashboard = () => {
             }; 
 
             await axios.post('http://localhost:5000/api/products', payload, config); 
-             
-            alert("Product inventory line created securely!"); 
             setNewProduct(initialFormState); 
-            await fetchMasterData(); 
+            await fetchMasterData(false); 
             setActiveTab('view'); 
         } catch (err) { 
             alert(err.response?.data?.message || "Failed administrative collection injection parameters."); 
         } 
     };
 
-    // Handle Editing Live Product
+    // Handle Editing Live Product (Optimized for fluid UI state updates)
     const handleUpdateProduct = async (e) => {
         e.preventDefault();
+        
+        // 1. Instantly close overlay modal viewport to provide responsive feel
+        const completeBackupCopy = editingProduct;
+        setEditingProduct(null);
+
         try {
             const token = localStorage.getItem('token');
             
-            const editSizesArray = ['Men', 'Women'].includes(editingProduct.category) && editingProduct.sizes
-                ? typeof editingProduct.sizes === 'string' 
-                    ? editingProduct.sizes.split(',').map(sz => sz.trim().toUpperCase()).filter(Boolean)
-                    : editingProduct.sizes
+            const editSizesArray = ['Men', 'Women'].includes(completeBackupCopy.category) && completeBackupCopy.sizes
+                ? typeof completeBackupCopy.sizes === 'string' 
+                    ? completeBackupCopy.sizes.split(',').map(sz => sz.trim().toUpperCase()).filter(Boolean)
+                    : completeBackupCopy.sizes
                 : [];
 
             const payload = {
-                ...editingProduct,
-                price: Number(editingProduct.price),
-                stock: Number(editingProduct.stock),
-                imageUrls: Array.isArray(editingProduct.imageUrls) 
-                    ? editingProduct.imageUrls 
-                    : [editingProduct.imageUrls.trim()],
+                ...completeBackupCopy,
+                price: Number(completeBackupCopy.price),
+                stock: Number(completeBackupCopy.stock),
+                imageUrls: Array.isArray(completeBackupCopy.imageUrls) 
+                    ? completeBackupCopy.imageUrls 
+                    : [completeBackupCopy.imageUrls.trim()],
                 sizes: editSizesArray
             };
 
@@ -191,11 +212,14 @@ const AdminDashboard = () => {
                 } 
             };
 
-            await axios.put(`http://localhost:5000/api/products/${editingProduct._id}`, payload, config);
-            alert("Changes successfully saved!");
-            setEditingProduct(null); 
-            await fetchMasterData();
+            // 2. Perform silent database commit update pipeline 
+            await axios.put(`http://localhost:5000/api/products/${completeBackupCopy._id}`, payload, config);
+            
+            // 3. Silently fetch background context nodes without resetting active layout panels
+            await fetchMasterData(false);
         } catch (err) {
+            // Rollback visual node matrix safely if pipeline triggers an error
+            setEditingProduct(completeBackupCopy);
             alert(err.response?.data?.message || "Failed to update item.");
         }
     };
@@ -208,9 +232,7 @@ const AdminDashboard = () => {
             const config = { headers: { 'Authorization': `Bearer ${token}` } }; 
             
             await axios.delete(`http://localhost:5000/api/products/${id}`, config); 
-             
-            alert("Item erased successfully."); 
-            await fetchMasterData(); 
+            await fetchMasterData(false); 
         } catch (err) { 
             alert(err.response?.data?.message || "Administrative override failure."); 
         } 
@@ -402,7 +424,7 @@ const AdminDashboard = () => {
                                             <th style={{ padding: '12px 8px', textTransform: 'uppercase', fontSize: '0.68rem', color: '#707070' }}>User / Customer Account</th>
                                             <th style={{ padding: '12px 8px', textTransform: 'uppercase', fontSize: '0.68rem', color: '#707070' }}>Purchased Line Items</th>
                                             <th style={{ padding: '12px 8px', textTransform: 'uppercase', fontSize: '0.68rem', color: '#707070', textAlign: 'right' }}>Revenue Generated</th>
-                                            <th style={{ padding: '12px 8px', textTransform: 'uppercase', fontSize: '0.68rem', color: '#1A1A1A', textAlign: 'right' }}>Logistics Status Tracking</th>
+                                            <th style={{ padding: '12px 8px', textTransform: 'uppercase', fontSize: '0.68rem', color: '#1A1A1A', textAlign: 'right' }}>Logistics Status Tracking / Control</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -421,7 +443,7 @@ const AdminDashboard = () => {
                                                     ))}
                                                 </td>
                                                 <td style={{ padding: '12px 8px', textAlign: 'right', fontWeight: 'bold', color: '#1A1A1A', fontSize: '0.9rem' }}>₹{order.totalPrice?.toFixed(2)}</td>
-                                                <td style={{ padding: '12px 8px', textAlign: 'right' }}>
+                                                <td style={{ padding: '12px 8px', textAlign: 'right', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px' }}>
                                                     <select 
                                                         value={order.status || 'Processing'} 
                                                         onChange={(e) => handleUpdateStatus(order._id, e.target.value)}
@@ -432,6 +454,22 @@ const AdminDashboard = () => {
                                                         <option value="Delivered">Delivered</option>
                                                         <option value="Cancelled">Cancelled</option>
                                                     </select>
+                                                    <button 
+                                                        onClick={() => handleAdminDeleteOrder(order._id)} 
+                                                        style={{ 
+                                                            background: '#d32f2f', 
+                                                            color: '#fff', 
+                                                            border: 'none', 
+                                                            padding: '6px 12px', 
+                                                            borderRadius: '4px', 
+                                                            cursor: 'pointer', 
+                                                            fontSize: '0.75rem',
+                                                            textTransform: 'uppercase',
+                                                            fontWeight: '500'
+                                                        }}
+                                                    >
+                                                        Delete
+                                                    </button>
                                                 </td>
                                             </tr>
                                         ))}
